@@ -1,0 +1,29 @@
+version: '3.8'
+
+services:
+  # Redis Cache
+  redis:
+    image: redis:7-alpine
+    container_name: sajilo-kishta-redis
+    ports:
+      - '6379:6379'
+    networks:
+      - sajilo-kishta-network
+    healthcheck:
+      test: ['CMD', 'redis-cli', 'ping']
+      timeout: 3s
+      retries: 5
+
+  # Mailhog for Email Testing (SMTP)
+  mailhog:
+    image: mailhog/mailhog:latest
+    container_name: sajilo-kishta-mailhog
+    ports:
+      - '1025:1025' # SMTP
+      - '8025:8025' # Web UI
+    networks:
+      - sajilo-kishta-network
+
+networks:
+  sajilo-kishta-network:
+    driver: bridge
